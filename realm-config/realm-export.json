@@ -2,6 +2,7 @@
   "realm": "sana-lms",
   "enabled": true,
   "displayName": "Sana LMS",
+  "loginTheme": "sana-lms",
   "registrationAllowed": false,
   "resetPasswordAllowed": true,
   "loginWithEmailAllowed": true,
