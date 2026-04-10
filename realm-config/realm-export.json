@@ -2,7 +2,7 @@
   "id": "28c0db43-d114-48dc-bea6-1a9a2f51788c",
   "realm": "sana-lms",
   "displayName": "Sana LMS",
-  "displayNameHtml": "",
+  "loginTheme": "sana-lms",
   "notBefore": 0,
   "defaultSignatureAlgorithm": "RS256",
   "revokeRefreshToken": false,
