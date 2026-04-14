@@ -9,25 +9,74 @@
             <input type="hidden" id="password-confirm" name="password-confirm" />
 
             <div class="form-group">
-                <label for="email">Почта</label>
+                <label for="firstName">Имя <span class="required-mark">*</span></label>
                 <input type="text"
+                       id="firstName"
+                       name="firstName"
+                       value="${(register.formData.firstName!'')}"
+                       autocomplete="given-name"
+                       placeholder="Введите ваше имя"
+                       required
+                       class="<#if messagesPerField?? && messagesPerField.existsError('firstName')>has-error</#if>" />
+                <#if messagesPerField?? && messagesPerField.existsError('firstName')>
+                    <div class="error-message">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        ${kcSanitize(messagesPerField.get('firstName'))?no_esc}
+                    </div>
+                </#if>
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">Фамилия <span class="required-mark">*</span></label>
+                <input type="text"
+                       id="lastName"
+                       name="lastName"
+                       value="${(register.formData.lastName!'')}"
+                       autocomplete="family-name"
+                       placeholder="Введите вашу фамилию"
+                       required
+                       class="<#if messagesPerField?? && messagesPerField.existsError('lastName')>has-error</#if>" />
+                <#if messagesPerField?? && messagesPerField.existsError('lastName')>
+                    <div class="error-message">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        ${kcSanitize(messagesPerField.get('lastName'))?no_esc}
+                    </div>
+                </#if>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Почта <span class="required-mark">*</span></label>
+                <input type="email"
                        id="email"
                        name="email"
                        value="${(register.formData.email!'')}"
                        autocomplete="email"
                        placeholder="Введите вашу почту"
-                       class="<#if message?has_content && message.type == 'error'>has-error</#if>" />
+                       required
+                       class="<#if messagesPerField?? && messagesPerField.existsError('email')>has-error</#if>" />
+                <#if messagesPerField?? && messagesPerField.existsError('email')>
+                    <div class="error-message">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        ${kcSanitize(messagesPerField.get('email'))?no_esc}
+                    </div>
+                </#if>
             </div>
 
             <div class="form-group">
-                <label for="password">Пароль</label>
+                <label for="password">Пароль <span class="required-mark">*</span></label>
                 <input type="password"
                        id="password"
                        name="password"
                        autocomplete="new-password"
                        placeholder="Придумайте пароль"
-                       class="<#if message?has_content && message.type == 'error'>has-error</#if>" />
-                <#if message?has_content && message.type == 'error'>
+                       required
+                       class="<#if messagesPerField?? && messagesPerField.existsError('password')>has-error<#elseif message?has_content && message.type == 'error'>has-error</#if>" />
+                <#if messagesPerField?? && messagesPerField.existsError('password')>
+                    <div class="error-message">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        ${kcSanitize(messagesPerField.get('password'))?no_esc}
+                    </div>
+                <#elseif message?has_content && message.type == 'error'>
                     <div class="error-message">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
                         ${kcSanitize(message.summary)?no_esc}
@@ -35,7 +84,7 @@
                 </#if>
             </div>
 
-            <button type="submit" class="btn-primary">Регистрация</button>
+            <button type="submit" class="btn-primary">Зарегистрироваться</button>
             
             <div style="text-align: center; margin-top: 24px; font-size: 14px;">
                 <span style="color: var(--text-muted);">У вас уже есть аккаунт?</span>
