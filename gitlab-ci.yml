@@ -1,5 +1,5 @@
 variables:
-  IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+  IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
 
 build_image:
   image: docker:24.0.5-cli
@@ -13,5 +13,4 @@ build_image:
   rules:
     - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
       changes:
-        - realm-config/**/*
         - theme/**/*
