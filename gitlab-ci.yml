@@ -2,14 +2,15 @@ variables:
   IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
 
 build_image:
-  image: docker:24.0.5-cli
+  image: quay.io/buildah/stable:v1.43.0
   stage: build
-  services:
-    - docker:24.0.5-dind
+  variables:
+    STORAGE_DRIVER: vfs
+    BUILDAH_FORMAT: docker
   script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
-    - docker build -t $IMAGE_TAG .
-    - docker push $IMAGE_TAG
+    - echo "$CI_REGISTRY_PASSWORD" | buildah login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
+    - buildah build -t $IMAGE_TAG .
+    - buildah push $IMAGE_TAG
   rules:
     - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
       changes:
