@@ -13,9 +13,6 @@ build_image:
     - buildah push $IMAGE_TAG
   rules:
     - if: ($CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "chore/ci") && $CI_PIPELINE_SOURCE == "push"
-      changes:
-        - theme/**/*
-        - Dockerfile
 
 deploy_image:
   image: bitnami/kubectl:latest
