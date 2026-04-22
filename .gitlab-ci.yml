@@ -20,6 +20,6 @@ build_image:
 deploy_image:
   image: bitnami/kubectl:latest
   variables:
-    KUBERNETES_SERVICE_ACCOUNT: gitlab-runner
+    KUBERNETES_SERVICE_ACCOUNT: keycloak-operator
   script:
     - kubectl delete pods -n keycloak -l app=keycloak
