@@ -34,3 +34,9 @@ import_realm:
   variables:
     IMPORT_VALIDATE: true
     IMPORT_FILES_LOCATIONS: 'realm-config/*'
+  script:
+    - java -jar /app/keycloak-config-cli.jar
+  rules:
+    - if: ($CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "chore/ci") && $CI_PIPELINE_SOURCE == "push"
+      changes:
+        - realm-config/**/*
