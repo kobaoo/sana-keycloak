@@ -13,6 +13,11 @@ build_image:
     - buildah push $IMAGE_TAG
   rules:
     - if: ($CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "chore/ci") && $CI_PIPELINE_SOURCE == "push"
+      changes:
+        - theme/**/*
+        - Dockerfile
+    - if: ($CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "chore/ci") && $CI_PIPELINE_SOURCE == "push"
+      when: manual
 
 deploy_image:
   image: bitnami/kubectl:latest
@@ -25,6 +30,8 @@ deploy_image:
       changes:
         - theme/**/*
         - Dockerfile
+    - if: ($CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "chore/ci") && $CI_PIPELINE_SOURCE == "push"
+      when: manual
 
 import_realm:
   image: adorsys/keycloak-config-cli:6.5.0-26
@@ -37,3 +44,5 @@ import_realm:
     - if: ($CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "chore/ci") && $CI_PIPELINE_SOURCE == "push"
       changes:
         - realm-config/**/*
+    - if: ($CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "chore/ci") && $CI_PIPELINE_SOURCE == "push"
+      when: manual
