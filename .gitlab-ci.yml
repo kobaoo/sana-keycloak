@@ -17,7 +17,7 @@ build_image:
         - theme/**/*
 
 deploy_image:
-  image: bitnami/kubectl:sha256-99060de12fa53cdd358daee69447697ce32705a01ecc6459460ca78ff0fe75f5
+  image: bitnami/kubectl:latest
   variables:
     KUBERNETES_SERVICE_ACCOUNT: gitlab-runner
   script:
