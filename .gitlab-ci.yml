@@ -9,8 +9,9 @@ build_image:
     BUILDAH_FORMAT: docker
   script:
     - echo "$CI_REGISTRY_PASSWORD" | buildah login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
-    - buildah build -t $IMAGE_TAG .
+    - buildah build -t $IMAGE_TAG -t $CI_REGISTRY_IMAGE:latest .
     - buildah push $IMAGE_TAG
+    - buildah push $CI_REGISTRY_IMAGE:latest
   rules:
     - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
       changes:
@@ -21,6 +22,8 @@ build_image:
 
 deploy_image:
   image: bitnami/kubectl:latest
+  stage: deploy
+  needs: ["build_image"]
   variables:
     KUBERNETES_SERVICE_ACCOUNT: keycloak-operator
   script:
