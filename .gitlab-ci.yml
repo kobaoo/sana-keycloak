@@ -47,11 +47,7 @@ import_realm:
     KEYCLOAK_URL: '${CI_KEYCLOAK_URL}'
     KEYCLOAK_USER: '${CI_KEYCLOAK_USER}'
     KEYCLOAK_PASSWORD: '${CI_KEYCLOAK_PASSWORD}'
-    KEYCLOAK_CRT_64: '${CI_KEYCLOAK_CRT_64}'
-    CRT_FILENAME: /builds/sana/sana-keycloak/keycloak_crt.pem
   script:
-    - echo $KEYCLOAK_CRT_64 | base64 -d > $CRT_FILENAME
-    - keytool -importcert -file $CRT_FILENAME -cacerts -alias keycloak_crt
     - java -jar /app/keycloak-config-cli.jar
   rules:
     - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
