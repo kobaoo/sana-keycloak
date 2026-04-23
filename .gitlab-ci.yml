@@ -12,11 +12,11 @@ build_image:
     - buildah build -t $IMAGE_TAG .
     - buildah push $IMAGE_TAG
   rules:
-    - if: ($CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "chore/ci") && $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
       changes:
         - theme/**/*
         - Dockerfile
-    - if: ($CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "chore/ci") && $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_COMMIT_BRANCH == "chore/ci" && $CI_PIPELINE_SOURCE == "push"
       when: manual
 
 deploy_image:
@@ -24,13 +24,13 @@ deploy_image:
   variables:
     KUBERNETES_SERVICE_ACCOUNT: keycloak-operator
   script:
-    - kubectl delete pods -n keycloak -l app=keycloak
+    - kubectl patch keycloak -n keycloak keycloak --type='json' -p='[{"op":"replace", "path":"/spec/image", "value":'$IMAGE_TAG'}]'
   rules:
-    - if: ($CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "chore/ci") && $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
       changes:
         - theme/**/*
         - Dockerfile
-    - if: ($CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "chore/ci") && $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_COMMIT_BRANCH == "chore/ci" && $CI_PIPELINE_SOURCE == "push"
       when: manual
 
 import_realm:
@@ -41,8 +41,8 @@ import_realm:
   script:
     - java -jar /app/keycloak-config-cli.jar
   rules:
-    - if: ($CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "chore/ci") && $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
       changes:
         - realm-config/**/*
-    - if: ($CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "chore/ci") && $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_COMMIT_BRANCH == "chore/ci" && $CI_PIPELINE_SOURCE == "push"
       when: manual
