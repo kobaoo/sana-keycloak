@@ -38,9 +38,13 @@ deploy_image:
 
 import_realm:
   image: adorsys/keycloak-config-cli:6.5.0-26
+  stage: deploy
   variables:
     IMPORT_VALIDATE: true
     IMPORT_FILES_LOCATIONS: 'realm-config/*'
+    KEYCLOAK_URL: '${CI_KEYCLOAK_URL}'
+    KEYCLOAK_USER: '${CI_KEYCLOAK_USER}'
+    KEYCLOAK_PASSWORD: '${CI_KEYCLOAK_PASSWORD}'
   script:
     - java -jar /app/keycloak-config-cli.jar
   rules:
