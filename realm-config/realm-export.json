@@ -47,7 +47,6 @@
   "quickLoginCheckMilliSeconds": 1000,
   "maxDeltaTimeSeconds": 10800,
   "failureFactor": 3,
-  "maxSecondaryAuthFailures": 0,
   "roles": {
     "realm": [
       {
@@ -812,6 +811,7 @@
         "backchannel.logout.session.required": "true",
         "oauth2.jwt.authorization.grant.enabled": "false",
         "standard.token.exchange.enabled": "false",
+        "post.logout.redirect.uris": "+",
         "oauth2.device.authorization.grant.enabled": "false",
         "backchannel.logout.revoke.offline.tokens": "false",
         "dpop.bound.access.tokens": "false"
@@ -1763,13 +1763,13 @@
     "strictTransportSecurity": "max-age=31536000; includeSubDomains"
   },
   "smtpServer": {
-    "host": "${SMTP_HOST}",
-    "port": "${SMTP_PORT}",
-    "from": "${SMTP_FROM}",
+    "password": "**********",
+    "starttls": "true",
     "auth": "true",
-    "user": "${SMTP_USER}",
-    "password": "${SMTP_PASSWORD}",
-    "starttls": "true"
+    "port": "587",
+    "host": "smtp.gmail.com",
+    "from": "meem10800@gmail.com",
+    "user": "meem10800@gmail.com"
   },
   "loginTheme": "sana-lms",
   "accountTheme": "",
@@ -1870,13 +1870,13 @@
         "config": {
           "allowed-protocol-mapper-types": [
             "oidc-full-name-mapper",
-            "saml-user-property-mapper",
-            "oidc-usermodel-property-mapper",
             "oidc-usermodel-attribute-mapper",
+            "oidc-usermodel-property-mapper",
             "oidc-sha256-pairwise-sub-mapper",
+            "saml-user-attribute-mapper",
+            "saml-user-property-mapper",
             "oidc-address-mapper",
-            "saml-role-list-mapper",
-            "saml-user-attribute-mapper"
+            "saml-role-list-mapper"
           ]
         }
       },
@@ -1889,11 +1889,11 @@
         "config": {
           "allowed-protocol-mapper-types": [
             "oidc-sha256-pairwise-sub-mapper",
+            "oidc-usermodel-attribute-mapper",
             "oidc-full-name-mapper",
             "saml-user-property-mapper",
-            "saml-role-list-mapper",
             "saml-user-attribute-mapper",
-            "oidc-usermodel-attribute-mapper",
+            "saml-role-list-mapper",
             "oidc-usermodel-property-mapper",
             "oidc-address-mapper"
           ]
@@ -2820,17 +2820,15 @@
     "parRequestUriLifespan": "60",
     "clientSessionMaxLifespan": "0",
     "frontendUrl": "",
-    "scimApiEnabled": "false",
     "acr.loa.map": "{}",
     "darkMode": "true",
     "de.adorsys.keycloak.config.state-default-clients-0": "[\"sana-lms-frontend\",\"sana-lms-backend\"]"
   },
-  "keycloakVersion": "26.6.0",
+  "keycloakVersion": "26.5.4",
   "userManagedAccessAllowed": true,
   "organizationsEnabled": false,
   "verifiableCredentialsEnabled": false,
   "adminPermissionsEnabled": false,
-  "scimApiEnabled": false,
   "clientProfiles": {
     "profiles": []
   },
