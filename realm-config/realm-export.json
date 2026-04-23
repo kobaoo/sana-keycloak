@@ -47,7 +47,6 @@
   "quickLoginCheckMilliSeconds": 1000,
   "maxDeltaTimeSeconds": 43200,
   "failureFactor": 30,
-  "maxSecondaryAuthFailures": 0,
   "roles": {
     "realm": [
       {
@@ -2725,7 +2724,6 @@
     "parRequestUriLifespan": "60",
     "clientSessionMaxLifespan": "0",
     "frontendUrl": "",
-    "scimApiEnabled": "false",
     "acr.loa.map": "{}",
     "darkMode": "true",
     "de.adorsys.keycloak.config.state-default-clients-0": "[\"sana-lms-frontend\",\"sana-lms-backend\"]"
@@ -2735,7 +2733,6 @@
   "organizationsEnabled": false,
   "verifiableCredentialsEnabled": false,
   "adminPermissionsEnabled": false,
-  "scimApiEnabled": false,
   "clientProfiles": {
     "profiles": []
   },
