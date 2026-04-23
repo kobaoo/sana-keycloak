@@ -1763,13 +1763,13 @@
     "strictTransportSecurity": "max-age=31536000; includeSubDomains"
   },
   "smtpServer": {
-    "password": "**********",
-    "starttls": "true",
+    "host": "${SMTP_HOST}",
+    "port": "${SMTP_PORT}",
+    "from": "${SMTP_FROM}",
     "auth": "true",
-    "port": "587",
-    "host": "smtp.gmail.com",
-    "from": "meem10800@gmail.com",
-    "user": "meem10800@gmail.com"
+    "user": "${SMTP_USER}",
+    "password": "${SMTP_PASSWORD}",
+    "starttls": "true"
   },
   "loginTheme": "sana-lms",
   "accountTheme": "",
