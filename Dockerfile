@@ -7,7 +7,7 @@ ENV KC_DB=postgres
 WORKDIR /opt/keycloak
 RUN /opt/keycloak/bin/kc.sh build
 
-FROM quay.io/keycloak/keycloak:25.4.0
+FROM quay.io/keycloak/keycloak:26.5.4
 COPY --from=builder /opt/keycloak/ /opt/keycloak/
 
 COPY ./theme /opt/keycloak/themes
