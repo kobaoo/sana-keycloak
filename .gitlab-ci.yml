@@ -44,9 +44,9 @@ import_realm:
   variables:
     IMPORT_VALIDATE: true
     IMPORT_FILES_LOCATIONS: 'realm-config/*'
-    KEYCLOAK_URL: ${CI_KEYCLOAK_URL}
-    KEYCLOAK_USER: ${CI_KEYCLOAK_USER}
-    KEYCLOAK_PASSWORD: ${CI_KEYCLOAK_PASSWORD}
+    KEYCLOAK_URL: $CI_KEYCLOAK_URL
+    KEYCLOAK_USER: $CI_KEYCLOAK_USER
+    KEYCLOAK_PASSWORD: $CI_KEYCLOAK_PASSWORD
   script:
     - java -jar /app/keycloak-config-cli.jar --keycloak.ssl-verify=false
   rules:
