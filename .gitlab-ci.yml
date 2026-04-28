@@ -48,7 +48,7 @@ import_realm:
     KEYCLOAK_USER: '${CI_KEYCLOAK_USER}'
     KEYCLOAK_PASSWORD: '${CI_KEYCLOAK_PASSWORD}'
   script:
-    - java -jar /app/keycloak-config-cli.jar --keycloak.ssl-verify=false
+    - java -jar /app/keycloak-config-cli.jar
   rules:
     - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
       changes:
