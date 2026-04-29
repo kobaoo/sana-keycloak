@@ -1,0 +1,57 @@
+variables:
+  IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+
+build_image:
+  image: quay.io/buildah/stable:v1.43.0
+  stage: build
+  needs: []
+  variables:
+    STORAGE_DRIVER: vfs
+    BUILDAH_FORMAT: docker
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | buildah login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
+    - buildah build -t $IMAGE_TAG -t $CI_REGISTRY_IMAGE:latest .
+    - buildah push $IMAGE_TAG
+    - buildah push $CI_REGISTRY_IMAGE:latest
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
+      changes:
+        - theme/**/*
+        - Dockerfile
+    - if: $CI_COMMIT_BRANCH == "chore/ci" && $CI_PIPELINE_SOURCE == "push"
+      when: manual
+
+deploy_image:
+  image: bitnami/kubectl:latest
+  stage: deploy
+  needs: ["build_image"]
+  variables:
+    KUBERNETES_SERVICE_ACCOUNT: keycloak-operator
+  script:
+    - kubectl patch keycloak -n keycloak keycloak --type='json' -p='[{"op":"replace", "path":"/spec/image", "value":'$IMAGE_TAG'}]'
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
+      changes:
+        - theme/**/*
+        - Dockerfile
+    - if: $CI_COMMIT_BRANCH == "chore/ci" && $CI_PIPELINE_SOURCE == "push"
+      when: manual
+
+import_realm:
+  image: quay.io/adorsys/keycloak-config-cli:latest-26.5.4
+  stage: deploy
+  needs: []
+  variables:
+    IMPORT_VALIDATE: true
+    IMPORT_FILES_LOCATIONS: 'realm-config/*'
+    KEYCLOAK_URL: '${CI_KEYCLOAK_URL}'
+    KEYCLOAK_USER: '${CI_KEYCLOAK_USER}'
+    KEYCLOAK_PASSWORD: '${CI_KEYCLOAK_PASSWORD}'
+  script:
+    - java -jar /app/keycloak-config-cli.jar
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
+      changes:
+        - realm-config/**/*
+    - if: $CI_COMMIT_BRANCH == "chore/ci" && $CI_PIPELINE_SOURCE == "push"
+      when: manual

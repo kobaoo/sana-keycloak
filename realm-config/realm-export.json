@@ -45,8 +45,8 @@
   "minimumQuickLoginWaitSeconds": 900,
   "waitIncrementSeconds": 900,
   "quickLoginCheckMilliSeconds": 1000,
-  "maxDeltaTimeSeconds": 10800,
-  "failureFactor": 3,
+  "maxDeltaTimeSeconds": 43200,
+  "failureFactor": 30,
   "roles": {
     "realm": [
       {
