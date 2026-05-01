@@ -58,16 +58,14 @@ reset_realm:
     - apk add --no-cache curl jq
   script:
     - |
-      AUTH=$(curl -s -w "\n%{http_code}" \
+      HTTP_CODE=$(curl -s -o /tmp/auth.json -w "%{http_code}" \
         -X POST "${CI_KEYCLOAK_URL}/realms/master/protocol/openid-connect/token" \
         -d "client_id=admin-cli" \
         -d "username=${CI_KEYCLOAK_USER}" \
         -d "password=${CI_KEYCLOAK_PASSWORD}" \
         -d "grant_type=password")
-      HTTP_CODE=$(echo "$AUTH" | tail -1)
-      BODY=$(echo "$AUTH" | head -n -1)
-      [ "$HTTP_CODE" = "200" ] || { echo "Auth failed ($HTTP_CODE): $BODY"; exit 1; }
-      TOKEN=$(echo "$BODY" | jq -r '.access_token')
+      [ "$HTTP_CODE" = "200" ] || { echo "Auth failed ($HTTP_CODE):"; cat /tmp/auth.json; exit 1; }
+      TOKEN=$(jq -r '.access_token' /tmp/auth.json)
       curl -sf -X DELETE "${CI_KEYCLOAK_URL}/admin/realms/sana-lms" \
         -H "Authorization: Bearer ${TOKEN}" || true
       curl -sf -X POST "${CI_KEYCLOAK_URL}/admin/realms" \
